@@ -1,5 +1,3 @@
-// HowItWorks — numbered steps showing the PizzaHub ordering flow.
-// Horizontal on desktop with connector lines, vertical list on mobile.
 import { Search, Pizza, ShoppingCart, PartyPopper } from "lucide-react"
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion"
 

@@ -1,5 +1,3 @@
-// PizzaCategories — 6-card category grid linking to /menu?category=<name>.
-// 2 columns on mobile, 3 on tablet and desktop.
 import Link from "next/link"
 import {
   Pizza,

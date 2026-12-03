@@ -140,7 +140,7 @@ export default async function AdminDashboardPage() {
         <OrdersAreaChart
           data={daily}
           title="Platform Orders Trend"
-          description="Total pizza orders across all vendors over the last 7 days"
+          description="Successfully delivered orders across all vendors over the last 7 days"
         />
         <OrdersStatusDonutChart
           data={ordersByStatus}

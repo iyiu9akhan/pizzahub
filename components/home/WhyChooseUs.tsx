@@ -1,4 +1,3 @@
-// WhyChooseUs — 4 benefit cards explaining PizzaHub's key value props.
 import { Wheat, Zap, Store, Smartphone } from "lucide-react"
 import { FadeIn, StaggerGroup, StaggerItem } from "@/components/motion"
 

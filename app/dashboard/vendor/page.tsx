@@ -3,11 +3,11 @@ export const dynamic = "force-dynamic"
 
 import React from "react"
 import Link from "next/link"
+import { Crown, ArrowRight } from "lucide-react"
 import {
   Package,
   ClipboardList,
   Sparkles,
-  ArrowRight,
   CheckCircle2,
   TrendingUp,
 } from "lucide-react"
@@ -53,10 +53,7 @@ export default async function VendorDashboardPage() {
 
   const totalRevenue = cards.revenue ?? cards.totalRevenue ?? 0
   const totalOrders = cards.orders ?? cards.totalOrders ?? 0
-  const deliveredOrders =
-    cards.deliveredOrders ??
-    ordersByStatus.delivered ??
-    0
+  const deliveredOrders = cards.deliveredOrders ?? ordersByStatus.delivered ?? 0
 
   const itemsRemaining = Math.max(0, FREE_LIMIT - itemCount)
 
@@ -69,7 +66,8 @@ export default async function VendorDashboardPage() {
             Vendor Dashboard
           </h1>
           <p className="mt-1 font-text text-sm text-ink-muted">
-            Overview of your pizza kitchen performance, customer orders, and revenue.
+            Overview of your pizza kitchen performance, customer orders, and
+            revenue.
           </p>
         </div>
 
@@ -83,11 +81,13 @@ export default async function VendorDashboardPage() {
           ) : (
             <Link
               href="/dashboard/vendor/subscription"
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 font-heading text-xs font-semibold text-ink shadow-2xs transition-transform hover:-translate-y-0.5 hover:border-brand"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-brand bg-brand px-3.5 py-1.5 font-heading text-xs font-semibold text-white shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand/90 hover:shadow-md"
             >
-              <Sparkles className="h-4 w-4 text-brand-fg" />
-              <span>Free Plan ({itemCount}/{FREE_LIMIT}) • Upgrade</span>
-              <ArrowRight className="h-3.5 w-3.5 text-ink-muted" />
+              <Crown className="h-4 w-4 text-white transition-transform duration-200 group-hover:scale-110 group-hover:rotate-12" />
+              <span>
+                Free Plan ({itemCount}/{FREE_LIMIT}) • Upgrade
+              </span>
+              <ArrowRight className="h-3.5 w-3.5 text-white/80 transition-transform duration-200 group-hover:translate-x-0.5" />
             </Link>
           )}
         </div>
@@ -101,7 +101,7 @@ export default async function VendorDashboardPage() {
             <TrendingUp className="h-6 w-6" />
           </span>
           <div className="min-w-0">
-            <p className="font-heading text-2xl font-extrabold text-ink truncate">
+            <p className="truncate font-heading text-2xl font-extrabold text-ink">
               {formatUSD(totalRevenue)}
             </p>
             <p className="font-text text-xs text-ink-muted">Total Sales</p>
@@ -114,7 +114,7 @@ export default async function VendorDashboardPage() {
             <ClipboardList className="h-6 w-6" />
           </span>
           <div className="min-w-0">
-            <p className="font-heading text-2xl font-extrabold text-ink truncate">
+            <p className="truncate font-heading text-2xl font-extrabold text-ink">
               {totalOrders}
             </p>
             <p className="font-text text-xs text-ink-muted">Customer Orders</p>
@@ -127,7 +127,7 @@ export default async function VendorDashboardPage() {
             <CheckCircle2 className="h-6 w-6" />
           </span>
           <div className="min-w-0">
-            <p className="font-heading text-2xl font-extrabold text-ink truncate">
+            <p className="truncate font-heading text-2xl font-extrabold text-ink">
               {deliveredOrders}
             </p>
             <p className="font-text text-xs text-ink-muted">Delivered</p>
@@ -140,23 +140,25 @@ export default async function VendorDashboardPage() {
             <Package className="h-6 w-6" />
           </span>
           <div className="min-w-0">
-            <p className="font-heading text-2xl font-extrabold text-ink truncate">
+            <p className="truncate font-heading text-2xl font-extrabold text-ink">
               {itemCount}
               {!isPremium && (
-                <span className="font-text text-xs font-normal text-ink-muted ml-1">
+                <span className="ml-1 font-text text-xs font-normal text-ink-muted">
                   /{FREE_LIMIT}
                 </span>
               )}
             </p>
             <p className="font-text text-xs text-ink-muted">
-              {isPremium ? "Unlimited Menu Items" : `${itemsRemaining} remaining`}
+              {isPremium
+                ? "Unlimited Menu Items"
+                : `${itemsRemaining} remaining`}
             </p>
           </div>
         </div>
       </div>
 
       {/* Charts Grid */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 min-h-85">
+      <div className="grid min-h-85 grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Daily orders trend */}
         <OrdersAreaChart
           data={daily}

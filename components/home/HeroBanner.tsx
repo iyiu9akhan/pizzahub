@@ -1,5 +1,3 @@
-// HeroBanner — full-width hero section for the home page.
-// Headline, short description, CTA linking to /menu, and a pizza hero image.
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
@@ -12,11 +10,11 @@ export default function HeroBanner() {
       {/* Ambient background glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-brand-soft opacity-70 blur-3xl"
+        className="pointer-events-none absolute -top-40 -left-40 h-125 w-125 rounded-full bg-brand-soft opacity-70 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -right-40 h-[400px] w-[400px] rounded-full bg-brand-soft opacity-50 blur-3xl"
+        className="pointer-events-none absolute top-1/3 -right-40 h-100 w-100 rounded-full bg-brand-soft opacity-50 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-7xl px-6 pt-28 pb-16 lg:pt-36 lg:pb-28">

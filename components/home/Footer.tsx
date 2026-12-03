@@ -1,8 +1,6 @@
-// Footer — site-wide footer with logo, nav links, contact info, and social icons.
 import Link from "next/link"
 import { Pizza, Mail, Phone, MapPin } from "lucide-react"
 
-// Navigation links
 const NAV_LINKS = [
   { label: "Home", href: "/" },
   { label: "Browse Menu", href: "/menu" },
@@ -10,10 +8,9 @@ const NAV_LINKS = [
   { label: "Sign Up", href: "/register" },
 ]
 
-// Contact details
 const CONTACT = [
   { icon: Mail, text: "hello@pizzahub.com", href: "mailto:hello@pizzahub.com" },
-  { icon: Phone, text: "+880 1800-PIZZA", href: "tel:+8801800749992" },
+  { icon: Phone, text: "+8801800749992", href: "tel:+8801800749992" },
   {
     icon: MapPin,
     text: "Dhaka, Bangladesh",
@@ -21,7 +18,6 @@ const CONTACT = [
   },
 ]
 
-// Social icon components — using SVG paths for the official logos
 const SocialX = () => (
   <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -40,7 +36,6 @@ const SocialInstagram = () => (
   </svg>
 )
 
-// Social links config
 const SOCIAL_LINKS = [
   { label: "X (Twitter)", href: "https://x.com/pizzahub", Icon: SocialX },
   {
@@ -61,9 +56,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-line bg-surface transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-6 py-12">
-        {/* Top grid: brand, nav, contact */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {/* Brand column */}
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-white shadow-md shadow-brand/25">
@@ -77,7 +70,6 @@ export default function Footer() {
               Connecting you with the best local pizza shops. Fresh ingredients,
               fast delivery, every time.
             </p>
-            {/* Social icons */}
             <div className="mt-6 flex items-center gap-3">
               {SOCIAL_LINKS.map(({ label, href, Icon }) => (
                 <a
@@ -94,9 +86,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick links column */}
           <div>
-            <h3 className="font-heading text-sm font-bold uppercase tracking-widest text-ink">
+            <h3 className="font-heading text-sm font-bold tracking-widest text-ink uppercase">
               Quick Links
             </h3>
             <ul className="mt-4 space-y-3">
@@ -113,9 +104,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact column */}
           <div>
-            <h3 className="font-heading text-sm font-bold uppercase tracking-widest text-ink">
+            <h3 className="font-heading text-sm font-bold tracking-widest text-ink uppercase">
               Contact
             </h3>
             <ul className="mt-4 space-y-3">
@@ -134,10 +124,18 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom bar: copyright */}
         <div className="mt-10 border-t border-line pt-6 text-center">
           <p className="font-text text-xs text-ink-muted">
-            &copy; {year} PizzaHub. All rights reserved.
+            &copy; {year} PizzaHub by{" "}
+            <a
+              href="https://iyiu9akhan.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium underline-offset-4 hover:underline"
+            >
+              @iyiu9akhan
+            </a>
+            . All rights reserved.
           </p>
         </div>
       </div>

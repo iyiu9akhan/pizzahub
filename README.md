@@ -23,12 +23,13 @@ Use the accounts below to explore the platform. All demo accounts share the same
 
 ### Customers
 
-| Name          | Email                   |
-| ------------- | ----------------------- |
-| Mahin Rahman  | mahin.rahman@gmail.com  |
-| Farzana Ahmed | farzana.ahmed@gmail.com |
-| Sakib Hasan   | sakib.hasan@gmail.com   |
-| Tasmia Islam  | tasmia.islam@gmail.com  |
+| Name          | Email                    |
+| ------------- | ------------------------ |
+| Mahin Rahman  | mahin.rahman@gmail.com   |
+| Farzana Ahmed | farzana.ahmed@gmail.com  |
+| Sakib Hasan   | sakib.hasan@gmail.com    |
+| Tasmia Islam  | tasmia.islam@gmail.com   |
+| Tanvir Ahmed  | tanvir.ahmed@example.com |
 
 ### Stripe Test Payment
 
@@ -73,6 +74,7 @@ Use the test card `4242 4242 4242 4242` with any future expiry date and any CVC 
 **Frontend**
 
 - Next.js (App Router)
+- TypeScript
 - Tailwind CSS, shadcn/ui
 - Motion (Framer Motion)
 - Better Auth

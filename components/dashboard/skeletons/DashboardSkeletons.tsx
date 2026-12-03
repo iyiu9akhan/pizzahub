@@ -61,7 +61,7 @@ export function TableSkeleton({ rows = 5, cols = 5 }: { rows?: number; cols?: nu
 
 export function ItemDetailsSkeleton() {
   return (
-    <div className="mx-auto max-w-6xl px-6 py-10 lg:py-16">
+    <div className="mx-auto max-w-7xl px-6 py-10 lg:py-16">
       <Skeleton className="mb-8 h-5 w-32 rounded-md" />
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Left gallery skeleton */}
